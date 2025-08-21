@@ -37,6 +37,7 @@ contexts:
   prototype:
     - include: documentation_comment
     - include: line_comment
+    - include: block_comment
 
   documentation_comment:
     - match: \/{3}
@@ -46,6 +47,17 @@ contexts:
   documentation_comment_body:
     - meta_scope: comment.block.documentation.prisma
     - match: $\n?
+      pop: 1
+
+  block_comment:
+    - match: '/\*'
+      scope: punctuation.definition.comment.begin.prisma
+      push: block_comment_body
+
+  block_comment_body:
+    - meta_scope: comment.block.prisma
+    - match: '\*/'
+      scope: punctuation.definition.comment.end.prisma
       pop: 1
 
   line_comment:
